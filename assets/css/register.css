@@ -1,0 +1,138 @@
+/*
+ * register.css
+ * Dedicated styling for the New User Registration page (register.php)
+ * This overrides or supplements style.css to manage the form layout.
+ */
+
+/* --- 1. Base Container Setup (Overriding/Ensuring Focus) --- */
+
+/* Ensures the body centers the form, useful if style.css doesn't fully handle the centering */
+body {
+    /* Set up flexbox if it wasn't already in style.css to center the form */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6; /* Light gray background */
+}
+
+/* Form Container Styling - Match Login Box */
+.register-container {
+    width: 100%;
+    max-width: 450px; /* Slightly wider than a typical login form for extra fields */
+    padding: 30px 40px;
+    background-color: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); /* Slightly stronger shadow for visibility */
+    border-radius: 10px;
+    border-top: 6px solid #008000; /* System Green accent */
+    animation: fadeIn 0.8s ease-out; /* Add a subtle entrance animation */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header Styling */
+.register-container h1 {
+    color: #008000;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* --- 2. Form Field Styling --- */
+
+form label {
+    display: block;
+    margin-bottom: 4px;
+    margin-top: 15px;
+    font-weight: 500; /* Less heavy than bold */
+    color: #444;
+}
+
+form input[type="text"],
+form input[type="password"],
+form input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+form input:focus {
+    border-color: #00b300; /* Brighter green on focus */
+    box-shadow: 0 0 8px rgba(0, 128, 0, 0.3);
+    outline: none; /* Remove default browser outline */
+}
+
+/* --- 3. Button Styling --- */
+
+form button[type="submit"] {
+    width: 100%;
+    background-color: #008000;
+    color: white;
+    padding: 15px 20px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.15em;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, transform 0.1s;
+}
+
+form button[type="submit"]:hover {
+    background-color: #006600;
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+form button[type="submit"]:active {
+    background-color: #004d00;
+    transform: translateY(0);
+}
+
+/* --- 4. Messages and Footer --- */
+
+/* PHP Status Messages */
+.message {
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Success Message */
+.message:not(.error) {
+    color: #004d00;
+    background-color: #e6ffe6;
+    border: 1px solid #a3e6a3;
+}
+
+/* Footer Link (Back to Login) */
+.register-container p {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.9em;
+}
+
+.register-container a {
+    color: #008000;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-container a:hover {
+    color: #004d00;
+    text-decoration: underline;
+}
